@@ -1,5 +1,5 @@
-Headers = {
-    "Content-Type": "application/json",
+headers = {
+    "Content-Type": "application/json"
 }
 
 user_body = {
