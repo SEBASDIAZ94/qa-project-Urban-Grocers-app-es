@@ -6,6 +6,7 @@ def get_new_user_token():
     user_body = data.user_body.copy()
     response = sender_stand_request.post_new_user(user_body)
     return response.json()["authToken"]
+    
 
 
 def get_kit_body(name):
@@ -16,10 +17,15 @@ def get_kit_body(name):
 
 def positive_assert(kit_body):
     auth_token = get_new_user_token()
-    response = sender_stand_request.post_new_client_kit(kit_body, auth_token)
+
+    response = sender_stand_request.post_new_client_kit(
+        kit_body,
+        auth_token
+    )
 
     assert response.status_code == 201
     assert response.json()["name"] == kit_body["name"]
+
 
 
 def negative_assert_code_400(kit_body):
